@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Все фильмы</h1>
+
+<form method="get" style="margin-bottom:20px;">
+    <input type="text" name="q" value="{{ query|default_if_none:'' }}" placeholder="Поиск по названию" />
+    <select name="category">
+        <option value="">Любая категория</option>
+        {% for cat, label in categories %}
+            <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="year" value="{{ selected_year|default_if_none:'' }}" placeholder="Год" size="4" />
+    <input type="text" name="actor" value="{{ selected_actor|default_if_none:'' }}" placeholder="Актёр" />
+    <input type="text" name="director" value="{{ selected_director|default_if_none:'' }}" placeholder="Режиссёр" />
+    <button type="submit">Фильтровать</button>
+</form>
+
+{% for movie in movies %}
+    <div class="movie-card">
+        <img src="{{ movie.poster_url|default:'https://via.placeholder.com/80x120?text=No+Poster' }}" alt="{{ movie.title }}" class="movie-poster">
+        <div class="movie-info">
+            <h3><a href="{% url 'movies:movie_detail' movie.pk %}">{{ movie.title }}</a></h3>
+            <div class="movie-meta">
+                Режиссёр: {{ movie.director }} | Год: {{ movie.year|default:"?" }} | Категория: {{ movie.category }}
+            </div>
+        </div>
+    </div>
+{% empty %}
+    <p>Фильмы не найдены.</p>
+{% endfor %}
+{% endblock %}

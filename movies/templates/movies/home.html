@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<h1>Лучшие фильмы по категориям</h1>
+
+{% for category, movies in movies_by_category.items %}
+    <div class="category-section">
+        <h2 class="category-title">{{ category }}</h2>
+        <div class="category-movies">
+            {% for movie in movies %}
+                <div class="movie-item">
+                    <img src="https://via.placeholder.com/100x150?text={{ movie.title|urlencode }}" alt="{{ movie.title }}">
+                    <a href="{% url 'movies:movie_detail' movie.pk %}">{{ movie.title }}</a>
+                </div>
+            {% endfor %}
+        </div>
+        <a href="{% url 'movies:movie_list' %}?category={{ category }}" class="btn btn-primary">Показать все</a>
+    </div>
+{% endfor %}
+
+<a href="{% url 'movies:movie_list' %}" class="btn btn-secondary">Все фильмы</a>
+{% endblock %}
